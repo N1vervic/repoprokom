@@ -63,6 +63,14 @@ double medianrata (cabang c[], int n){
     }
 }
 
+double standardeviasi (const cabang c[], int n, double mean){
+    double total = 0;
+    for (int i = 0; i < n; i++){
+        total += pow(c[i].mean - mean, 2);
+    }
+    return sqrt(total / n);
+}
+
 int main(){
     ifstream in("data_penjualan.txt");
     if (!in){
